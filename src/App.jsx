@@ -1,20 +1,15 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom"
-import CryptoHome from './pages/CryptoHome';
-import CryptoDetail from './pages/CryptoDetail';
-import Navbar from "./components/Navbar";
-
+import { Routes, Route } from "react-router-dom"
+import Exchanges from './components/Exchanges';
+import Coins from './components/Coins';
+import CoinDetails from './components/CoinDetails';
 function App() {
-
   return (
-    <BrowserRouter>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<CryptoHome />} />
-        <Route path="/coin/:id" element={<CryptoDetail />} />
-        <Route path="/coins/:id" element={<CryptoDetail />} />
-      </Routes>
-    </BrowserRouter>
-  )
+    <Routes>
+      <Route path='/' element={<Exchanges/>}  />
+      <Route path='/coins' element={<Coins/>}/>
+      <Route path='/coins/:id' element={<CoinDetails/>} />
+    </Routes>
+  );
 }
 
-export default App
+export default App;

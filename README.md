@@ -1,25 +1,31 @@
+# CryptoVerse
 
-## Available Scripts
+Live crypto exchanges, coin prices (INR/USD) and price charts, with a 3D bitcoin on the home page.
+Data comes from the [CoinGecko API](https://www.coingecko.com/en/api).
 
-In the project directory, you can run:
+Live: https://cryptoverse-eta-ten.vercel.app
 
-### `yarn`
+## Run locally
 
-Instal All dependencies in this project
+```bash
+npm install
+npm run dev
+```
 
-### `yarn dev`
+## Stack
 
-Runs the app in the development mode.<br />
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173) to view it in the browser.
+React 18 · Vite · React Router · Chart.js (react-chartjs-2) · Three.js (@react-three/fiber, drei) · axios · react-icons · react-loader-spinner
 
-### Tech Stack & Link (go through the links for setup guide)
+## Configuration
 
-Vite: https://vitejs.dev/guide/#scaffolding-your-first-vite-project <br />
-Tailwind CSS: https://tailwindcss.com/docs/guides/vite <br />
-CoinGecko API: https://www.coingecko.com/en/api/documentation <br />
-React-Chartjs-2: https://react-chartjs-2.js.org/examples/area-chart <br />
-React-router-dom: https://reactrouter.com/docs/en/v6/getting-started/overview <br />
-HeroIcons: https://heroicons.com/ <br />
-Moment: https://momentjs.com/ <br />
+| Variable | Required | Purpose |
+|---|---|---|
+| `VITE_COINGECKO_API_KEY` | No | Free CoinGecko Demo API key. Raises the rate limit a lot compared with keyless access. |
 
-https://drive.google.com/drive/folders/15KW2i-0QyU8uhPDP5f6ifWOhIm402qSf?usp=drive_link  <br />
+## Notes
+
+- `public/bitcoin.glb` (the 3D model, ~6.5 MB) is downloaded during `npm run build` by `scripts/fetch-model.mjs` if it is not in the repo. Commit the file to `public/` to remove that dependency.
+- `vercel.json` and `public/_redirects` make page refreshes on routes like `/coins/bitcoin` work on Vercel and Netlify.
+- API responses are cached for 2 minutes and failed requests show a Retry button (see `src/components/api.js`).
+
+This code was restored from the source maps of the original Netlify deployment. The earlier, simpler Vite version is kept on the `legacy-vite-app` branch.
