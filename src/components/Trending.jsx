@@ -1,9 +1,14 @@
 import useAxios from "../hooks/useAxios"
 import CoinTrending from "./CoinTrending";
 import Skeleton from "./Skeleton";
+import ErrorMessage from "./ErrorMessage";
 
 const Trending = () => {
-  const { response, loading } = useAxios('search/trending');
+  const { response, loading, error, retry } = useAxios('search/trending');
+
+  if (error && !response) {
+    return <ErrorMessage message={error} onRetry={retry} />;
+  }
 
   if(loading) {
     return (

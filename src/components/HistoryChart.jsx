@@ -14,6 +14,7 @@ import {
 import { Line } from 'react-chartjs-2';
 import moment from "moment";
 import Skeleton from "./Skeleton";
+import ErrorMessage from "./ErrorMessage";
 
 ChartJS.register(
   CategoryScale,
@@ -29,8 +30,12 @@ ChartJS.register(
 
 const HistoryChart = () => {
   const { id } = useParams();
-  const { response } = useAxios(`coins/${id}/market_chart?vs_currency=usd&days=7`);
+  const { response, error, retry } = useAxios(`coins/${id}/market_chart?vs_currency=usd&days=7`);
   
+  if (error && !response) {
+    return <ErrorMessage message={error} onRetry={retry} />;
+  }
+
   if(!response) {
     return (
       <div className="wrapper-container mt-8">

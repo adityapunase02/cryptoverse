@@ -1,9 +1,14 @@
 import useAxios from "../hooks/useAxios"
 import Coin from "./Coin";
 import Skeleton from "./Skeleton";
+import ErrorMessage from "./ErrorMessage";
 
 const Markets = () => {
-  const { response, loading } = useAxios('coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false');
+  const { response, loading, error, retry } = useAxios('coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false');
+
+  if (error && !response) {
+    return <ErrorMessage message={error} onRetry={retry} />;
+  }
 
   if(loading) {
     return (

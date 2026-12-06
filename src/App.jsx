@@ -11,6 +11,7 @@ function App() {
       <Routes>
         <Route path="/" element={<CryptoHome />} />
         <Route path="/coin/:id" element={<CryptoDetail />} />
+        <Route path="/coins/:id" element={<CryptoDetail />} />
       </Routes>
     </BrowserRouter>
   )
